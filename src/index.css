@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0a;
+  color: #00ff9f;
+  font-family: 'VT323', monospace;
+}
+
+.retro-crt {
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* CRT Scanline Effect */
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 255, 159, 0.05) 2px,
+    rgba(0, 255, 159, 0.05) 4px
+  );
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+/* Text Glow */
+.glow {
+  text-shadow: 
+    0 0 10px #00ff9f,
+    0 0 20px #00ff9f;
+}
